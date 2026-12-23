@@ -1,0 +1,86 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-8);
+  min-width: 96px;
+  height: 44px;
+  padding: 0 var(--esp-24);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: var(--texto-boton);
+  cursor: pointer;
+}
+
+:host(.pequeno) {
+  height: 36px;
+  padding: 0 var(--esp-12);
+  font: var(--texto-boton-peq);
+}
+
+:host(:focus-visible) {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 0;
+}
+
+:host(.primario) {
+  background: var(--color-acento);
+  color: var(--color-superficie);
+}
+:host(.primario:hover:enabled) {
+  background: var(--color-acento-oscuro);
+}
+:host(.primario:active:enabled) {
+  background: var(--color-acento-pulsado);
+}
+
+:host(.secundario) {
+  border-color: var(--color-tinta);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+}
+:host(.secundario:hover:enabled) {
+  background: var(--color-fondo-alt);
+}
+:host(.secundario:active:enabled) {
+  background: var(--color-fondo-pulsado);
+}
+
+:host(.destructivo) {
+  background: var(--color-error);
+  color: var(--color-superficie);
+}
+:host(.destructivo:hover:enabled) {
+  background: var(--color-error-oscuro);
+}
+:host(.destructivo:active:enabled) {
+  background: var(--color-error-pulsado);
+}
+
+:host(:disabled) {
+  cursor: default;
+}
+:host(:disabled:not(.cargando)) {
+  border-color: transparent;
+  background: var(--color-deshabilitado-fondo);
+  color: var(--color-deshabilitado-texto);
+}
+:host(.secundario:disabled:not(.cargando)) {
+  border-color: var(--color-borde-suave);
+  background: transparent;
+}
+
+.giro {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

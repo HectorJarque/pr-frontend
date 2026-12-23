@@ -1,18 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
-  });
-
-  it('should create the app', () => {
+  it('RNF-10 la aplicacion arranca sin la plantilla de Angular', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    await fixture.whenStable();
+    const raiz: HTMLElement = fixture.nativeElement;
+    expect(raiz.querySelector('router-outlet')).not.toBeNull();
+    expect(raiz.querySelector('h1')).toBeNull();
   });
-
 });

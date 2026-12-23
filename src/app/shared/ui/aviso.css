@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  gap: var(--esp-12);
+  padding: var(--esp-12) var(--esp-16);
+  border: 1px solid;
+  border-left-width: 4px;
+}
+
+:host(.error) {
+  border-color: var(--color-error);
+  background: var(--color-error-fondo);
+  color: var(--color-error);
+}
+
+:host(.exito) {
+  border-color: var(--color-exito);
+  background: var(--color-exito-fondo);
+  color: var(--color-exito);
+}
+
+:host(.aviso) {
+  border-color: var(--color-aviso);
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+
+.texto {
+  color: var(--color-tinta);
+  font: var(--texto-cuerpo-peq);
+}

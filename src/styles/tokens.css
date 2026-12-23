@@ -1,0 +1,56 @@
+@theme static {
+  --color-*: initial;
+  --color-fondo: #f4f1ea;
+  --color-fondo-alt: #eae5d9;
+  --color-fondo-pulsado: #dcd6c7;
+  --color-superficie: #ffffff;
+  --color-tinta: #1f2328;
+  --color-texto-suave: #5c584f;
+  --color-borde-suave: #d6d0c3;
+  --color-borde-control: #6e695f;
+  --color-acento: #a4491f;
+  --color-acento-oscuro: #86380f;
+  --color-acento-pulsado: #6b2c0b;
+  --color-acento-fondo: #f3e1d6;
+  --color-error: #b3261e;
+  --color-error-oscuro: #8f1d17;
+  --color-error-pulsado: #6e1611;
+  --color-error-fondo: #fbe9e7;
+  --color-exito: #2e6b34;
+  --color-exito-fondo: #e6f1e7;
+  --color-aviso: #7a4b00;
+  --color-aviso-fondo: #fff3d6;
+  --color-deshabilitado-fondo: #e3ded2;
+  --color-deshabilitado-texto: #6b675e;
+
+  --radius-*: initial;
+  --radius-control: 2px;
+  --radius-panel: 4px;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-condensada: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root {
+  --esp-4: 4px;
+  --esp-8: 8px;
+  --esp-12: 12px;
+  --esp-16: 16px;
+  --esp-24: 24px;
+  --esp-32: 32px;
+  --esp-48: 48px;
+  --esp-64: 64px;
+
+  --texto-titulo: 600 28px/32px var(--font-condensada);
+  --texto-seccion: 600 20px/28px var(--font-condensada);
+  --texto-subtitulo: 500 16px/24px var(--font-sans);
+  --texto-cuerpo: 400 16px/24px var(--font-sans);
+  --texto-cuerpo-peq: 400 14px/20px var(--font-sans);
+  --texto-etiqueta: 500 14px/20px var(--font-sans);
+  --texto-columna: 500 13px/16px var(--font-condensada);
+  --texto-ayuda: 400 13px/18px var(--font-sans);
+  --texto-boton: 600 16px/20px var(--font-condensada);
+  --texto-boton-peq: 600 14px/16px var(--font-condensada);
+  --texto-dato: 400 14px/20px var(--font-mono);
+}

@@ -1,0 +1,42 @@
+<label class="etiqueta" [for]="id">{{ etiqueta() }}</label>
+
+<div class="control">
+  <div
+    class="caja"
+    [class.con-error]="error()"
+    [class.deshabilitada]="deshabilitado()"
+    [class.solo-lectura]="soloLectura()"
+  >
+    <input
+      [id]="id"
+      [type]="tipoReal()"
+      [value]="valor()"
+      [disabled]="deshabilitado()"
+      [readOnly]="soloLectura()"
+      [attr.autocomplete]="autocompletar()"
+      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-describedby]="error() || ayuda() ? id + '-ayuda' : null"
+      (input)="valor.set($any($event.target).value)"
+    />
+    @if (tipo() === 'password') {
+      <button
+        type="button"
+        class="ver"
+        [disabled]="deshabilitado()"
+        [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        (click)="visible.set(!visible())"
+      >
+        <app-icono [nombre]="visible() ? 'ojoTachado' : 'ojo'" />
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="ayuda error" [id]="id + '-ayuda'">
+      <app-icono nombre="alerta" [tamano]="16" />
+      {{ error() }}
+    </p>
+  } @else if (ayuda()) {
+    <p class="ayuda" [id]="id + '-ayuda'">{{ ayuda() }}</p>
+  }
+</div>

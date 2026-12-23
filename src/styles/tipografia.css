@@ -1,0 +1,31 @@
+@layer components {
+  .texto-titulo {
+    font: var(--texto-titulo);
+  }
+  .texto-seccion {
+    font: var(--texto-seccion);
+  }
+  .texto-subtitulo {
+    font: var(--texto-subtitulo);
+  }
+  .texto-cuerpo {
+    font: var(--texto-cuerpo);
+  }
+  .texto-cuerpo-peq {
+    font: var(--texto-cuerpo-peq);
+  }
+  .texto-etiqueta {
+    font: var(--texto-etiqueta);
+  }
+  .texto-columna {
+    font: var(--texto-columna);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .texto-ayuda {
+    font: var(--texto-ayuda);
+  }
+  .texto-dato {
+    font: var(--texto-dato);
+  }
+}

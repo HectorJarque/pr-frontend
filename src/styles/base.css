@@ -1,0 +1,22 @@
+@layer base {
+  body {
+    min-height: 100vh;
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font: var(--texto-cuerpo);
+  }
+
+  a {
+    color: var(--color-acento);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--color-acento-oscuro);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+}
