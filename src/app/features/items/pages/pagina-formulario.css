@@ -1,0 +1,28 @@
+form,
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+}
+
+.columnas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--esp-48);
+}
+
+.campos {
+  width: min(640px, 100%);
+}
+
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--esp-16);
+}
+
+.numeros app-campo {
+  flex: 1 1 140px;
+}

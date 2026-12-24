@@ -1,0 +1,88 @@
+<main class="pantalla">
+  <h1 class="texto-titulo">Historial</h1>
+
+  <app-campo
+    class="filtro"
+    etiqueta="Objeto"
+    marcador="Todos"
+    [opciones]="opciones()"
+    [valor]="filtro()"
+    (valorChange)="filtrar($event)"
+  />
+
+  @if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se ha podido cargar el historial"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (datos(); as resultado) {
+    @if (resultado.total === 0) {
+      <app-estado-pantalla
+        titulo="Sin registros"
+        texto="Los movimientos y eliminaciones aparecerán aquí."
+      />
+    } @else {
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr class="texto-columna">
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Objeto</th>
+              <th class="numero">Cantidad</th>
+              <th class="numero">Stock</th>
+              <th>Motivo</th>
+              <th>Usuario</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (registro of resultado.elementos; track registro.id) {
+              <tr>
+                <td class="texto-dato" data-titulo="Fecha">{{ fecha(registro.fecha) }}</td>
+                <td data-titulo="Tipo">{{ tipos[registro.tipo] }}</td>
+                <td data-titulo="Objeto">
+                  <span>
+                    @if (eliminado(registro)) {
+                      <span class="borrado">{{ registro.objetoNombre }}</span>
+                    } @else {
+                      <a
+                        class="enlace-objeto"
+                        [routerLink]="[
+                          '/inventarios',
+                          inventarios.activo()?.inventarioId,
+                          'objetos',
+                          registro.objetoId,
+                        ]"
+                        >{{ registro.objetoNombre }}</a
+                      >
+                    }
+                    <br />
+                    <span class="texto-dato borrado">{{ registro.objetoId.slice(0, 8) }}</span>
+                  </span>
+                </td>
+                <td class="numero texto-dato" data-titulo="Cantidad">{{ cantidad(registro) }}</td>
+                <td class="numero texto-dato" data-titulo="Stock">
+                  {{ registro.stockResultante ?? '—' }}
+                </td>
+                <td data-titulo="Motivo">{{ registro.motivo ?? '—' }}</td>
+                <td data-titulo="Usuario">{{ registro.usuarioEmail }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <app-paginacion
+          [pagina]="pagina()"
+          [tamano]="tamano()"
+          [total]="resultado.total"
+          (cambiarPagina)="irAPagina($event)"
+          (cambiarTamano)="cambiarTamano($event)"
+        />
+      </div>
+    }
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+</main>

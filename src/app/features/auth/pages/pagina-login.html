@@ -1,0 +1,30 @@
+<main class="pagina">
+  <h1 class="texto-titulo">{{ textos.titulo }}</h1>
+  <p class="subtitulo">{{ textos.subtitulo }}</p>
+
+  @if (mensaje(); as actual) {
+    <app-aviso [tipo]="actual.tipo">{{ actual.texto }}</app-aviso>
+  }
+
+  <form novalidate (submit)="entrar($event)">
+    <app-campo
+      [etiqueta]="textos.correo"
+      tipo="email"
+      autocompletar="username"
+      [deshabilitado]="bloqueado()"
+      [(valor)]="correo"
+    />
+    <app-campo
+      [etiqueta]="textos.contrasena"
+      tipo="password"
+      autocompletar="current-password"
+      [deshabilitado]="bloqueado()"
+      [(valor)]="contrasena"
+    />
+    <button app-boton [cargando]="enviando()" [deshabilitado]="bloqueado()">
+      {{ textos.entrar }}
+    </button>
+  </form>
+
+  <a class="enlace" routerLink="/registro">{{ textos.crear }}</a>
+</main>

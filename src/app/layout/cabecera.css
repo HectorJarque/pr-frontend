@@ -1,0 +1,140 @@
+header {
+  border-bottom: 1px solid var(--color-tinta);
+}
+
+.contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--esp-24);
+  max-width: 1232px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--esp-16);
+}
+
+.contenido > span,
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-8);
+}
+
+summary {
+  height: 100%;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu {
+  position: relative;
+}
+
+.usuario {
+  margin-left: auto;
+}
+
+ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  min-width: 240px;
+  border: 1px solid var(--color-tinta);
+  background: var(--color-superficie);
+  font: var(--texto-cuerpo-peq);
+}
+
+.selector ul {
+  width: 320px;
+}
+
+.usuario ul {
+  right: 0;
+  left: auto;
+  padding: var(--esp-8) 0;
+}
+
+.cuenta {
+  padding: var(--esp-12);
+  overflow-wrap: anywhere;
+}
+
+a.actual {
+  background: var(--color-fondo-alt);
+}
+
+li a,
+li button {
+  display: block;
+  width: 100%;
+  padding: var(--esp-12);
+  color: var(--color-tinta);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+li a:hover,
+li button:hover {
+  background: var(--color-fondo-alt);
+}
+
+nav {
+  display: flex;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--esp-12);
+  border-bottom: 3px solid transparent;
+  color: var(--color-texto-suave);
+  font: var(--texto-boton-peq);
+  text-decoration: none;
+}
+
+nav a.activa {
+  border-bottom-color: var(--color-acento);
+  color: var(--color-tinta);
+}
+
+@media (max-width: 1023px) {
+  .contenido {
+    gap: 0 var(--esp-16);
+  }
+
+  .contenido > span,
+  .menu {
+    min-height: 56px;
+  }
+
+  nav {
+    order: 1;
+    width: 100%;
+    min-height: 48px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    border-top: 1px solid var(--color-borde-suave);
+    white-space: nowrap;
+  }
+
+  .correo {
+    display: none;
+  }
+
+  .selector {
+    position: static;
+  }
+
+  .selector ul {
+    right: var(--esp-16);
+    left: var(--esp-16);
+    top: 56px;
+    width: auto;
+  }
+
+  .contenido {
+    position: relative;
+  }
+}

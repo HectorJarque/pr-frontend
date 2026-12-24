@@ -1,0 +1,112 @@
+@if (inventarios.activo(); as inventario) {
+  <main class="pantalla">
+    <a class="enlace-volver" [routerLink]="['/inventarios', inventario.inventarioId, 'objetos']">
+      Volver al listado
+    </a>
+
+    @if (fallo() === 'no-encontrado') {
+      <app-estado-pantalla
+        titulo="Objeto no encontrado"
+        texto="No existe o no tienes acceso a él."
+        accion="Volver al listado"
+        (pulsada)="volver()"
+      />
+    } @else if (fallo()) {
+      <app-estado-pantalla
+        tipo="error"
+        titulo="No se ha podido cargar el objeto"
+        texto="Comprueba la conexión."
+        accion="Reintentar"
+        (pulsada)="cargar()"
+      />
+    } @else if (objeto(); as dato) {
+      <div class="fila-titulo">
+        <h1 class="texto-titulo">{{ dato.nombre }}</h1>
+        @if (puedeEditar()) {
+          <button app-boton tipo="secundario" type="button" class="editar" (click)="editar()">
+            Editar
+          </button>
+          <button app-boton type="button" class="mover" (click)="ventana.set('movimiento')">
+            Registrar movimiento
+          </button>
+          @if (!pendiente()) {
+            <button
+              app-boton
+              tipo="secundario"
+              type="button"
+              class="eliminar"
+              (click)="ventana.set('eliminacion')"
+            >
+              Solicitar eliminación
+            </button>
+          }
+        }
+      </div>
+
+      @if (pendiente()) {
+        <app-aviso tipo="aviso">
+          Hay una solicitud de eliminación pendiente para este objeto.
+        </app-aviso>
+      }
+
+      <div class="datos">
+        <app-foto-objeto
+          class="grande"
+          [tamanoIcono]="32"
+          [ruta]="dato.tieneFoto ? objetos.rutaFoto(inventario.inventarioId, dato.id) : null"
+          [nombre]="dato.nombre"
+        />
+        <dl>
+          <div>
+            <dt class="texto-columna">Descripción</dt>
+            <dd>{{ dato.descripcion || '—' }}</dd>
+          </div>
+          <div>
+            <dt class="texto-columna">Categoría</dt>
+            <dd>{{ dato.categoria ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt class="texto-columna">Cantidad</dt>
+            <dd class="texto-dato cantidad">{{ dato.cantidad }}</dd>
+          </div>
+          <div>
+            <dt class="texto-columna">Precio</dt>
+            <dd class="texto-dato">{{ precio(dato.precio) }}</dd>
+          </div>
+          <div>
+            <dt class="texto-columna">IVA</dt>
+            <dd class="texto-dato">{{ dato.iva === null ? '—' : dato.iva + ' %' }}</dd>
+          </div>
+        </dl>
+        <app-bloque-qr [ruta]="objetos.rutaQr(inventario.inventarioId, dato.id)" [uuid]="dato.id" />
+      </div>
+
+      <a
+        class="enlace-volver"
+        [routerLink]="['/inventarios', inventario.inventarioId, 'historial']"
+        [queryParams]="{ objetoId: dato.id }"
+      >
+        Ver el historial de este objeto
+      </a>
+
+      @if (ventana() === 'movimiento') {
+        <app-ventana-movimiento
+          [inventarioId]="inventario.inventarioId"
+          [objeto]="dato"
+          (cerrar)="ventana.set(null)"
+          (registrado)="movido($event)"
+        />
+      }
+      @if (ventana() === 'eliminacion') {
+        <app-ventana-solicitar-eliminacion
+          [inventarioId]="inventario.inventarioId"
+          [objetoId]="dato.id"
+          (cerrar)="ventana.set(null)"
+          (enviada)="solicitada()"
+        />
+      }
+    } @else {
+      <app-estado-pantalla tipo="cargando" />
+    }
+  </main>
+}

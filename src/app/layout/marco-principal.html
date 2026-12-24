@@ -1,0 +1,27 @@
+@switch (estado()) {
+  @case ('listo') {
+    <app-cabecera />
+    <router-outlet />
+  }
+  @case ('cargando') {
+    <app-estado-pantalla tipo="cargando" />
+  }
+  @case ('error') {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar tus inventarios"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  }
+  @default {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No encontrado"
+      texto="No existe o no tienes acceso."
+      accion="Volver"
+      (pulsada)="router.navigate(['/inventarios'])"
+    />
+  }
+}

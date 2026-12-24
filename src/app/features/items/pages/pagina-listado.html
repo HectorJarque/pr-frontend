@@ -1,0 +1,115 @@
+<main>
+  <div class="titulo">
+    <h1 class="texto-titulo">Objetos</h1>
+    @if (esAdmin()) {
+      <button
+        app-boton
+        tipo="secundario"
+        type="button"
+        class="exportar"
+        [cargando]="exportando()"
+        (click)="exportar()"
+      >
+        {{ exportando() ? 'Exportando' : 'Exportar CSV' }}
+      </button>
+    }
+    @if (puedeEditar()) {
+      <button app-boton type="button" class="nuevo" (click)="nuevo()">Nuevo objeto</button>
+    }
+  </div>
+
+  <div class="filtros">
+    <app-campo
+      class="busqueda"
+      etiqueta="Buscar por nombre, ID o categoría"
+      marcador="Buscar"
+      icono="buscar"
+      [error]="errorTexto()"
+      [valor]="texto()"
+      (valorChange)="buscar($event)"
+    />
+    <app-campo
+      class="categoria"
+      etiqueta="Categoría"
+      marcador="Todas"
+      [opciones]="categorias()"
+      [valor]="categoria()"
+      (valorChange)="filtrarCategoria($event)"
+    />
+  </div>
+
+  @if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar los objetos"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (datos(); as resultado) {
+    @if (resultado.total === 0 && filtrando()) {
+      <app-estado-pantalla
+        titulo="Sin resultados"
+        texto="Prueba con otro nombre o categoría."
+        accion="Limpiar búsqueda"
+        (pulsada)="limpiar()"
+      />
+    } @else if (resultado.total === 0) {
+      <app-estado-pantalla
+        titulo="Este inventario no tiene objetos"
+        texto="Crea el primero para verlo aquí."
+        [accion]="puedeEditar() ? 'Nuevo objeto' : ''"
+        (pulsada)="nuevo()"
+      />
+    } @else {
+      <div class="tabla">
+        <div class="desplazable">
+          <table>
+            <thead>
+              <tr class="texto-columna">
+                <th class="foto">Foto</th>
+                <th>Nombre</th>
+                <th class="texto">Categoría</th>
+                <th class="numero">Cantidad</th>
+                <th class="numero precio">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (objeto of resultado.elementos; track objeto.id) {
+                <tr (click)="abrir(objeto, $event)">
+                  <td class="celda-foto">
+                    <app-foto-objeto [ruta]="ruta(objeto)" [nombre]="objeto.nombre" />
+                  </td>
+                  <td class="celda-nombre">
+                    <a [routerLink]="[objeto.id]">{{ objeto.nombre }}</a>
+                  </td>
+                  <td class="celda-categoria">{{ objeto.categoria ?? '—' }}</td>
+                  <td class="numero texto-dato celda-cantidad">{{ objeto.cantidad }}</td>
+                  <td class="numero texto-dato celda-precio">{{ precio(objeto.precio) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-paginacion
+          [pagina]="pagina()"
+          [tamano]="tamano()"
+          [total]="resultado.total"
+          (cambiarPagina)="irAPagina($event)"
+          (cambiarTamano)="cambiarTamano($event)"
+        />
+      </div>
+    }
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+
+  @if (exportacion(); as actual) {
+    <app-ventana titulo="Exportación CSV" (cerrar)="exportacion.set(null)">
+      <app-aviso [tipo]="actual.tipo">{{ actual.texto }}</app-aviso>
+      <button app-boton tipo="secundario" type="button" (click)="exportacion.set(null)">
+        Cerrar
+      </button>
+    </app-ventana>
+  }
+</main>

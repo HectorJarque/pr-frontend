@@ -1,0 +1,124 @@
+@layer components {
+  .pantalla {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-24);
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: var(--esp-32) var(--esp-16);
+  }
+
+  .fila-titulo,
+  .fila-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-12);
+  }
+
+  .fila-titulo h1 {
+    margin-right: auto;
+  }
+
+  .enlace-volver {
+    align-self: flex-start;
+    font: var(--texto-cuerpo-peq);
+  }
+
+  .acciones-ventana {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--esp-12);
+  }
+
+  .filtro {
+    width: min(400px, 100%);
+  }
+
+  .filtro-corto {
+    width: min(240px, 100%);
+  }
+
+  .tabla {
+    background: var(--color-superficie);
+  }
+
+  .tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--texto-cuerpo-peq);
+    text-align: left;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: var(--esp-8);
+  }
+
+  .tabla thead tr {
+    height: 40px;
+    border-bottom: 2px solid var(--color-tinta);
+  }
+
+  .tabla tbody tr {
+    height: 64px;
+    border-bottom: 1px solid var(--color-borde-suave);
+  }
+
+  .tabla .numero {
+    text-align: right;
+  }
+
+  .tabla .enlace-objeto {
+    color: var(--color-tinta);
+  }
+
+  .borrado {
+    color: var(--color-texto-suave);
+  }
+
+  @media (max-width: 1023px) {
+    .filtro,
+    .filtro-corto {
+      width: 100%;
+    }
+
+    .fila-titulo h1 {
+      width: 100%;
+    }
+
+    .tabla table,
+    .tabla tbody,
+    .tabla tr,
+    .tabla td {
+      display: block;
+    }
+
+    .tabla thead {
+      display: none;
+    }
+
+    .tabla tbody tr {
+      height: auto;
+      padding: var(--esp-12) var(--esp-8);
+    }
+
+    .tabla td {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--esp-4) var(--esp-16);
+      padding: var(--esp-4) var(--esp-8);
+      overflow-wrap: anywhere;
+    }
+
+    .tabla td::before {
+      content: attr(data-titulo);
+      color: var(--color-texto-suave);
+      font: var(--texto-columna);
+      text-transform: uppercase;
+    }
+  }
+}

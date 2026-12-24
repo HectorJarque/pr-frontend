@@ -1,0 +1,35 @@
+<main class="pagina">
+  <h1 class="texto-titulo">{{ textos.titulo }}</h1>
+
+  @if (creada()) {
+    <app-aviso tipo="exito">{{ textos.hecho }}</app-aviso>
+    <button app-boton type="button" class="accion" (click)="router.navigate(['/login'])">
+      {{ textos.irAEntrar }}
+    </button>
+  } @else {
+    @if (errorGeneral()) {
+      <app-aviso tipo="error">{{ errorGeneral() }}</app-aviso>
+    }
+
+    <form novalidate (submit)="crear($event)">
+      <app-campo
+        [etiqueta]="textos.correo"
+        tipo="email"
+        autocompletar="username"
+        [error]="errorCorreo()"
+        [(valor)]="correo"
+      />
+      <app-campo
+        [etiqueta]="textos.contrasena"
+        tipo="password"
+        autocompletar="new-password"
+        [ayuda]="textos.ayuda"
+        [error]="errorContrasena()"
+        [(valor)]="contrasena"
+      />
+      <button app-boton [cargando]="enviando()">{{ textos.crear }}</button>
+    </form>
+
+    <a class="enlace" routerLink="/login">{{ textos.yaTengo }}</a>
+  }
+</main>

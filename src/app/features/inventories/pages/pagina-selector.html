@@ -1,0 +1,34 @@
+<main>
+  <h1 class="texto-titulo">Elige un inventario</h1>
+
+  @if (estado() === 'cargando') {
+    <app-estado-pantalla tipo="cargando" />
+  } @else if (estado() === 'error') {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar tus inventarios"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (inventarios.lista().length === 0) {
+    <app-estado-pantalla
+      titulo="Todavía no tienes acceso a ningún inventario"
+      texto="Pide a un administrador que te añada."
+    />
+  } @else {
+    <ul>
+      @for (inventario of inventarios.lista(); track inventario.inventarioId) {
+        <li>
+          <a [routerLink]="['/inventarios', inventario.inventarioId, 'objetos']">
+            <span class="nombre">{{ inventario.nombre }}</span>
+            <app-indicador-rol [rol]="inventario.rol" />
+            <app-icono nombre="flechaDerecha" />
+          </a>
+        </li>
+      }
+    </ul>
+  }
+
+  <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+</main>

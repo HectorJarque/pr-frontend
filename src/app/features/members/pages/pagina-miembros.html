@@ -1,0 +1,98 @@
+<main class="pantalla">
+  <div class="fila-titulo">
+    <h1 class="texto-titulo">Miembros</h1>
+    <button app-boton type="button" class="nuevo" (click)="anadiendo.set(true)">
+      Añadir miembro
+    </button>
+  </div>
+
+  @if (aviso(); as actual) {
+    <app-aviso [tipo]="actual.tipo">{{ actual.texto }}</app-aviso>
+  }
+
+  @if (fallo() === 'permiso') {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No tienes permiso"
+      texto="Tu rol no permite esta acción."
+    />
+  } @else if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar los miembros"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (lista(); as miembros) {
+    <div class="tabla">
+      <table>
+        <thead>
+          <tr class="texto-columna">
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (miembro of miembros; track miembro.usuarioId) {
+            <tr>
+              <td data-titulo="Correo">
+                {{ miembro.email }}{{ miembro.email === sesion.correo() ? ' (tú)' : '' }}
+              </td>
+              <td data-titulo="Rol">
+                @if (miembro.rol === 'ADMIN') {
+                  <app-indicador-rol [rol]="miembro.rol" />
+                } @else {
+                  <app-campo
+                    class="filtro-corto"
+                    [etiqueta]="'Rol de ' + miembro.email"
+                    [etiquetaOculta]="true"
+                    [opciones]="roles"
+                    [valor]="miembro.rol"
+                    (valorChange)="cambiarRol(miembro, $event)"
+                  />
+                }
+              </td>
+              <td data-titulo="Acciones">
+                @if (miembro.rol === 'ADMIN') {
+                  —
+                } @else {
+                  <button
+                    app-boton
+                    tipo="secundario"
+                    type="button"
+                    class="retirar"
+                    [pequeno]="true"
+                    (click)="pedirRetirada(miembro)"
+                  >
+                    Retirar acceso
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+
+  @if (anadiendo()) {
+    <app-ventana-anadir-miembro
+      [inventarioId]="inventarios.activo()!.inventarioId"
+      (cerrar)="anadiendo.set(false)"
+      (anadido)="anadido()"
+    />
+  }
+  @if (retirando(); as miembro) {
+    <app-ventana-retirar-miembro
+      [correo]="miembro.email"
+      [mensaje]="mensaje()"
+      [enviando]="enviando()"
+      (cerrar)="retirando.set(null)"
+      (confirmar)="retirar()"
+    />
+  }
+</main>

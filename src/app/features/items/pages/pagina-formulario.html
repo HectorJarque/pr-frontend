@@ -1,0 +1,101 @@
+<main class="pantalla">
+  @if (!puedeEditar()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No tienes permiso"
+      texto="Tu rol no permite esta acción."
+      accion="Volver"
+      (pulsada)="cancelar()"
+    />
+  } @else if (fallo() === 'no-encontrado') {
+    <app-estado-pantalla
+      titulo="Objeto no encontrado"
+      texto="No existe o no tienes acceso a él."
+      accion="Volver al listado"
+      (pulsada)="cancelar()"
+    />
+  } @else if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se ha podido cargar el objeto"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (cargando()) {
+    <app-estado-pantalla tipo="cargando" />
+  } @else {
+    <h1 class="texto-titulo">{{ editando() ? 'Editar objeto' : 'Nuevo objeto' }}</h1>
+
+    @if (aviso(); as actual) {
+      <app-aviso [tipo]="actual.tipo">{{ actual.texto }}</app-aviso>
+    }
+
+    <form novalidate (submit)="guardar($event)">
+      <div class="columnas">
+        <div class="campos">
+          <app-campo
+            class="nombre"
+            etiqueta="Nombre"
+            [error]="errores()['nombre'] ?? ''"
+            [(valor)]="nombre"
+          />
+          <app-campo
+            class="descripcion"
+            etiqueta="Descripción"
+            ayuda="Máximo 500 caracteres"
+            [lineas]="3"
+            [error]="errores()['descripcion'] ?? ''"
+            [(valor)]="descripcion"
+          />
+          <app-campo
+            etiqueta="Categoría"
+            [error]="errores()['categoria'] ?? ''"
+            [(valor)]="categoria"
+          />
+          <div class="numeros">
+            @if (!editando()) {
+              <app-campo
+                class="cantidad"
+                etiqueta="Cantidad"
+                teclado="numeric"
+                [error]="errores()['cantidad'] ?? ''"
+                [(valor)]="cantidad"
+              />
+            }
+            <app-campo
+              class="precio"
+              etiqueta="Precio (€)"
+              teclado="decimal"
+              [error]="errores()['precio'] ?? ''"
+              [(valor)]="precio"
+            />
+            <app-campo
+              class="iva"
+              etiqueta="IVA (%)"
+              teclado="decimal"
+              [error]="errores()['iva'] ?? ''"
+              [(valor)]="iva"
+            />
+          </div>
+          @if (objetoId()) {
+            <app-campo etiqueta="UUID" [soloLectura]="true" [valor]="objetoId()!" />
+          }
+        </div>
+        <app-subida-foto
+          [actual]="fotoActual()"
+          [error]="errorFoto()"
+          [subiendo]="guardando() && !!archivo()"
+          [(archivo)]="archivo"
+        />
+      </div>
+
+      <div class="fila-acciones">
+        <button app-boton tipo="secundario" type="button" (click)="cancelar()">Cancelar</button>
+        <button app-boton class="guardar" [cargando]="guardando()">
+          {{ guardando() ? 'Guardando' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  }
+</main>

@@ -1,0 +1,61 @@
+<main class="pantalla">
+  <h1 class="texto-titulo">Expositor</h1>
+
+  @if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se ha podido cargar el expositor"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (datos(); as resultado) {
+    @if (resultado.total === 0) {
+      <app-estado-pantalla
+        titulo="No hay objetos que mostrar"
+        texto="Este inventario todavía está vacío."
+      />
+    } @else {
+      <ul>
+        @for (objeto of resultado.elementos; track objeto.id) {
+          <li>
+            <a
+              [routerLink]="[
+                '/inventarios',
+                inventarios.activo()?.inventarioId,
+                'objetos',
+                objeto.id,
+              ]"
+            >
+              <app-foto-objeto
+                [tamanoIcono]="32"
+                [ruta]="
+                  objeto.tieneFoto
+                    ? objetos.rutaFoto(inventarios.activo()!.inventarioId, objeto.id)
+                    : null
+                "
+                [nombre]="objeto.nombre"
+              />
+              <span class="texto-subtitulo">{{ objeto.nombre }}</span>
+              <span class="texto-columna categoria">{{ objeto.categoria ?? '' }}</span>
+              <span class="texto-cuerpo-peq descripcion">{{ objeto.descripcion }}</span>
+              <span class="pie texto-dato">
+                <span>{{ precio(objeto.precio) }}</span>
+                <span>Stock: {{ objeto.cantidad }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <app-paginacion
+        [pagina]="pagina()"
+        [tamano]="tamano()"
+        [total]="resultado.total"
+        (cambiarPagina)="irAPagina($event)"
+        (cambiarTamano)="cambiarTamano($event)"
+      />
+    }
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+</main>

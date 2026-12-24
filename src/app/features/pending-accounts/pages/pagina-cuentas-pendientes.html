@@ -1,0 +1,75 @@
+<main class="pantalla">
+  <h1 class="texto-titulo">Cuentas pendientes</h1>
+
+  @if (aviso(); as actual) {
+    <app-aviso [tipo]="actual.tipo">{{ actual.texto }}</app-aviso>
+  }
+
+  @if (fallo() === 'permiso') {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No tienes permiso"
+      texto="Tu rol no permite esta acción."
+    />
+  } @else if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar las cuentas"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (lista(); as cuentas) {
+    @if (cuentas.length === 0) {
+      <app-estado-pantalla
+        titulo="No hay cuentas pendientes"
+        texto="Las cuentas nuevas aparecerán aquí."
+      />
+    } @else {
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr class="texto-columna">
+              <th>Correo</th>
+              <th>Registro</th>
+              <th>Rol</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cuenta of cuentas; track cuenta.id) {
+              <tr>
+                <td data-titulo="Correo">{{ cuenta.email }}</td>
+                <td class="texto-dato" data-titulo="Registro">{{ fecha(cuenta.creadoEn) }}</td>
+                <td data-titulo="Rol">
+                  <app-campo
+                    class="filtro-corto"
+                    [etiqueta]="'Rol de ' + cuenta.email"
+                    [etiquetaOculta]="true"
+                    [opciones]="roles"
+                    valor="LECTOR"
+                    (valorChange)="elegirRol(cuenta, $event)"
+                  />
+                </td>
+                <td data-titulo="Acciones">
+                  <button
+                    app-boton
+                    type="button"
+                    class="aprobar"
+                    [pequeno]="true"
+                    [cargando]="aprobando() === cuenta.id"
+                    (click)="aprobar(cuenta)"
+                  >
+                    Aprobar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+</main>

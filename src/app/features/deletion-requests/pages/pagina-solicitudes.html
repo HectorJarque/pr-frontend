@@ -1,0 +1,129 @@
+<main class="pantalla">
+  <h1 class="texto-titulo">Solicitudes de eliminación</h1>
+
+  <app-campo
+    class="filtro-corto"
+    etiqueta="Estado"
+    [opciones]="opciones"
+    [valor]="estado()"
+    (valorChange)="filtrar($event)"
+  />
+
+  @if (fallo() === 'permiso') {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No tienes permiso"
+      texto="Tu rol no permite esta acción."
+    />
+  } @else if (fallo()) {
+    <app-estado-pantalla
+      tipo="error"
+      titulo="No se han podido cargar las solicitudes"
+      texto="Comprueba la conexión."
+      accion="Reintentar"
+      (pulsada)="cargar()"
+    />
+  } @else if (lista(); as solicitudes) {
+    @if (solicitudes.length === 0) {
+      <app-estado-pantalla
+        titulo="No hay solicitudes"
+        texto="Cuando alguien pida eliminar un objeto aparecerá aquí."
+      />
+    } @else {
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr class="texto-columna">
+              <th>Objeto</th>
+              <th>Solicitada por</th>
+              <th>Motivo</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              @if (esAdmin()) {
+                <th>Acciones</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (solicitud of solicitudes; track solicitud.id) {
+              <tr>
+                <td data-titulo="Objeto">
+                  @if (solicitud.estado === 'APROBADA') {
+                    <span class="borrado">{{ solicitud.objetoNombre }} (eliminado)</span>
+                  } @else {
+                    <a
+                      class="enlace-objeto"
+                      [routerLink]="[
+                        '/inventarios',
+                        inventarios.activo()?.inventarioId,
+                        'objetos',
+                        solicitud.objetoId,
+                      ]"
+                      >{{ solicitud.objetoNombre }}</a
+                    >
+                  }
+                </td>
+                <td data-titulo="Solicitada por">{{ solicitud.solicitadaPorCorreo ?? '—' }}</td>
+                <td data-titulo="Motivo">{{ solicitud.motivo }}</td>
+                <td class="texto-dato" data-titulo="Fecha">{{ fecha(solicitud.solicitadaEn) }}</td>
+                <td data-titulo="Estado">
+                  <app-indicador-solicitud [estado]="solicitud.estado" />
+                </td>
+                @if (esAdmin()) {
+                  <td data-titulo="Acciones">
+                    @if (solicitud.estado === 'PENDIENTE') {
+                      <span class="fila-acciones">
+                        <button
+                          app-boton
+                          type="button"
+                          class="aprobar"
+                          [pequeno]="true"
+                          (click)="abrir(solicitud, 'APROBAR')"
+                        >
+                          Aprobar
+                        </button>
+                        <button
+                          app-boton
+                          tipo="secundario"
+                          type="button"
+                          class="rechazar"
+                          [pequeno]="true"
+                          (click)="abrir(solicitud, 'RECHAZAR')"
+                        >
+                          Rechazar
+                        </button>
+                      </span>
+                    } @else {
+                      —
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  } @else {
+    <app-estado-pantalla tipo="cargando" />
+  }
+
+  @if (elegida(); as actual) {
+    @if (actual.decision === 'APROBAR') {
+      <app-ventana-aprobar
+        [nombre]="actual.solicitud.objetoNombre"
+        [mensaje]="mensaje()"
+        [enviando]="enviando()"
+        (cerrar)="cerrar()"
+        (confirmar)="resolver()"
+      />
+    } @else {
+      <app-ventana-rechazar
+        [mensaje]="mensaje()"
+        [enviando]="enviando()"
+        (cerrar)="cerrar()"
+        (confirmar)="resolver($event)"
+      />
+    }
+  }
+</main>

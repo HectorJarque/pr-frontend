@@ -1,0 +1,51 @@
+@if (inventarios.activo(); as activo) {
+  <header>
+    <div class="contenido">
+      <span class="texto-seccion">Ordexa</span>
+
+      <details #selector class="menu selector">
+        <summary>
+          <span class="texto-etiqueta">{{ activo.nombre }}</span>
+          <app-indicador-rol [rol]="activo.rol" />
+          <app-icono nombre="flechaAbajo" />
+        </summary>
+        <ul>
+          @for (inventario of inventarios.lista(); track inventario.inventarioId) {
+            <li>
+              <a
+                [routerLink]="['/inventarios', inventario.inventarioId, 'objetos']"
+                [class.actual]="inventario.inventarioId === activo.inventarioId"
+                (click)="selector.open = false"
+              >
+                {{ inventario.nombre }}
+              </a>
+            </li>
+          }
+        </ul>
+      </details>
+
+      <nav aria-label="Secciones">
+        @for (pestana of pestanas(); track pestana.ruta) {
+          <a
+            [routerLink]="['/inventarios', activo.inventarioId, pestana.ruta]"
+            routerLinkActive="activa"
+            ariaCurrentWhenActive="page"
+          >
+            {{ pestana.texto }}
+          </a>
+        }
+      </nav>
+
+      <details class="menu usuario">
+        <summary [attr.aria-label]="'Cuenta ' + sesion.correo()">
+          <span class="texto-cuerpo-peq correo">{{ sesion.correo() }}</span>
+          <app-icono nombre="flechaAbajo" />
+        </summary>
+        <ul>
+          <li class="cuenta">{{ sesion.correo() }}</li>
+          <li><button type="button" (click)="salir()">Cerrar sesión</button></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+}

@@ -1,0 +1,27 @@
+.pagina,
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+}
+
+.pagina {
+  max-width: 432px;
+  margin: 0 auto;
+  padding: min(200px, 15vh) var(--esp-16) var(--esp-32);
+}
+
+.subtitulo {
+  color: var(--color-texto-suave);
+}
+
+form button,
+.accion {
+  width: 100%;
+  height: 48px;
+}
+
+.enlace {
+  align-self: flex-start;
+  font: var(--texto-cuerpo-peq);
+}

@@ -3,31 +3,65 @@
 <div class="control">
   <div
     class="caja"
+    [class.alta]="lineas() > 1"
     [class.con-error]="error()"
     [class.deshabilitada]="deshabilitado()"
     [class.solo-lectura]="soloLectura()"
   >
-    <input
-      [id]="id"
-      [type]="tipoReal()"
-      [value]="valor()"
-      [disabled]="deshabilitado()"
-      [readOnly]="soloLectura()"
-      [attr.autocomplete]="autocompletar()"
-      [attr.aria-invalid]="error() ? true : null"
-      [attr.aria-describedby]="error() || ayuda() ? id + '-ayuda' : null"
-      (input)="valor.set($any($event.target).value)"
-    />
-    @if (tipo() === 'password') {
-      <button
-        type="button"
-        class="ver"
+    @if (icono(); as nombre) {
+      <app-icono class="previo" [nombre]="nombre" />
+    }
+    @if (lista(); as elementos) {
+      <select
+        [id]="id"
         [disabled]="deshabilitado()"
-        [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-        (click)="visible.set(!visible())"
+        (change)="valor.set($any($event.target).value)"
       >
-        <app-icono [nombre]="visible() ? 'ojoTachado' : 'ojo'" />
-      </button>
+        @if (marcador()) {
+          <option value="" [selected]="!valor()">{{ marcador() }}</option>
+        }
+        @for (opcion of elementos; track opcion.valor) {
+          <option [value]="opcion.valor" [selected]="opcion.valor === valor()">
+            {{ opcion.texto }}
+          </option>
+        }
+      </select>
+      <app-icono class="previo flecha" nombre="flechaAbajo" />
+    } @else if (lineas() > 1) {
+      <textarea
+        [id]="id"
+        [rows]="lineas()"
+        [value]="valor()"
+        [disabled]="deshabilitado()"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() || ayuda() ? id + '-ayuda' : null"
+        (input)="valor.set($any($event.target).value)"
+      ></textarea>
+    } @else {
+      <input
+        [id]="id"
+        [type]="tipoReal()"
+        [value]="valor()"
+        [placeholder]="marcador()"
+        [disabled]="deshabilitado()"
+        [readOnly]="soloLectura()"
+        [attr.inputmode]="teclado()"
+        [attr.autocomplete]="autocompletar()"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() || ayuda() ? id + '-ayuda' : null"
+        (input)="valor.set($any($event.target).value)"
+      />
+      @if (tipo() === 'password') {
+        <button
+          type="button"
+          class="ver"
+          [disabled]="deshabilitado()"
+          [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          (click)="visible.set(!visible())"
+        >
+          <app-icono [nombre]="visible() ? 'ojoTachado' : 'ojo'" />
+        </button>
+      }
     }
   </div>
 

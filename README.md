@@ -4,7 +4,7 @@ Panel web de Ordexa (Angular sin SSR, con Tailwind CSS). Proyecto Intermodular d
 
 ## Estado
 
-Esqueleto generado con Angular CLI. Las pantallas se diseñan en Figma (tarea 9) y se construyen tras el hito H2.
+Construidas todas las pantallas web del prototipo: acceso, selector, listado, ficha, formulario, historial, solicitudes, expositor, miembros y cuentas pendientes.
 
 ## Requisitos
 
@@ -13,7 +13,7 @@ Esqueleto generado con Angular CLI. Las pantallas se diseñan en Figma (tarea 9)
 
 ## Configuración
 
-El frontend no usa secretos. Llama a la API con la ruta relativa `/api`, que en el servidor resuelve Nginx. La variable `API_PROXY_TARGET` de `.env.example` se usará para reenviar `/api` al backend en el servidor de desarrollo (tarea 13).
+El frontend no usa secretos. Llama a la API con la ruta relativa `/api`, que en el servidor resuelve Nginx. En desarrollo, `proxy.conf.mjs` reenvía `/api` a la dirección de `API_PROXY_TARGET`.
 
 1. Copia `.env.example` como `.env`. El archivo `.env` está en `.gitignore`.
 

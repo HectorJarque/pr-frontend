@@ -1,0 +1,171 @@
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-24);
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: var(--esp-32) var(--esp-16);
+}
+
+.titulo,
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-12);
+}
+
+.titulo {
+  align-items: center;
+}
+
+h1 {
+  margin-right: auto;
+}
+
+.filtros {
+  align-items: flex-start;
+  gap: var(--esp-16);
+}
+
+.busqueda {
+  width: min(480px, 100%);
+}
+
+.categoria {
+  width: min(240px, 100%);
+}
+
+.desplazable {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+  font: var(--texto-cuerpo-peq);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0 var(--esp-8);
+}
+
+thead tr {
+  height: 40px;
+  border-bottom: 2px solid var(--color-tinta);
+}
+
+tbody tr {
+  height: 64px;
+  border-bottom: 1px solid var(--color-borde-suave);
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: var(--color-fondo-alt);
+}
+
+td a {
+  color: var(--color-tinta);
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+th.foto {
+  width: 88px;
+}
+
+th.texto {
+  width: 216px;
+}
+
+th.numero {
+  width: 136px;
+}
+
+th.precio {
+  width: 156px;
+}
+
+.numero {
+  text-align: right;
+}
+
+.tabla {
+  background: var(--color-superficie);
+}
+
+@media (max-width: 1023px) {
+  h1 {
+    width: 100%;
+  }
+
+  .busqueda,
+  .categoria {
+    width: 100%;
+  }
+
+  table,
+  tbody {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'foto nombre cantidad'
+      'foto categoria precio';
+    align-content: center;
+    column-gap: var(--esp-16);
+    min-height: 72px;
+    padding: var(--esp-8) var(--esp-16);
+  }
+
+  td {
+    overflow: hidden;
+    padding: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .celda-foto {
+    grid-area: foto;
+    align-self: center;
+  }
+
+  .celda-foto app-foto-objeto {
+    width: 64px;
+    height: 48px;
+  }
+
+  .celda-nombre {
+    grid-area: nombre;
+    font: var(--texto-subtitulo);
+  }
+
+  .celda-categoria {
+    grid-area: categoria;
+    color: var(--color-texto-suave);
+  }
+
+  .celda-cantidad {
+    grid-area: cantidad;
+  }
+
+  .celda-precio {
+    grid-area: precio;
+  }
+}
