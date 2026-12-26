@@ -1,29 +1,60 @@
-# Ordexa · Frontend
+# Ordexa · Web
 
-Panel web de Ordexa (Angular sin SSR, con Tailwind CSS). Proyecto Intermodular de 2.º DAM.
+Panel web de Ordexa, un inventario con un código QR por objeto. Proyecto Intermodular de 2.º DAM.
+Angular y Tailwind CSS.
 
-## Estado
+Las otras partes: [backend](https://github.com/HectorJarque/pr-backend) y [app Android](https://github.com/HectorJarque/pr-android).
 
-Construidas todas las pantallas web del prototipo: acceso, selector, listado, ficha, formulario, historial, solicitudes, expositor, miembros y cuentas pendientes.
+## Qué hace
+
+- Registro, acceso y selector de inventario.
+- Listado, ficha con QR, alta y edición con foto y movimientos de stock.
+- Solicitudes de eliminación, historial, expositor, miembros y aprobación de cuentas.
 
 ## Requisitos
 
-- Node.js, en una versión compatible con la de Angular indicada en `package.json`
-- pnpm
+- El [backend](https://github.com/HectorJarque/pr-backend) arrancado en el puerto 8080.
+- Git
+- Node.js 24
 
-## Configuración
+## Puesta en marcha
 
-El frontend no usa secretos. Llama a la API con la ruta relativa `/api`, que en el servidor resuelve Nginx. En desarrollo, `proxy.conf.mjs` reenvía `/api` a la dirección de `API_PROXY_TARGET`.
+Los comandos son iguales en Windows y Linux. En Linux, el de instalar pnpm puede necesitar `sudo`.
 
-1. Copia `.env.example` como `.env`. El archivo `.env` está en `.gitignore`.
+1. Descargar, en una terminal distinta de la del backend:
 
-## Comandos
+```
+git clone https://github.com/HectorJarque/pr-frontend.git
+```
+
+```
+cd pr-frontend
+```
+
+2. Instalar:
+
+```
+npm install -g pnpm
+```
 
 ```
 pnpm install
+```
+
+3. Arrancar:
+
+```
 pnpm start
-pnpm test
-pnpm build
+```
+
+Abrir http://localhost:4200 y entrar con `admin.test@example.com` y `contrasena-demo-1234`, el usuario de demostración del backend.
+
+Si el backend está en otra dirección, copiar `.env.example` como `.env` y cambiarla.
+
+## Pruebas
+
+```
+pnpm test --watch=false
 ```
 
 ## Licencia

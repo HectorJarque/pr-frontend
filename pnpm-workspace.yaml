@@ -1,0 +1,6 @@
+# Estas dependencias traen scripts de instalación que no hacen falta: no se ejecutan.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
